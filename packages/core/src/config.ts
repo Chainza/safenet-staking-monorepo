@@ -38,8 +38,11 @@ export const DEFAULT_CHAIN_ID = 1;
  * Built-in contract addresses per chain id, per the official Safe Foundation
  * deployments (https://docs.safefoundation.org/,
  * https://github.com/safe-research/safenet). `sanctionsList` is not a SAFE
- * contract — it's the Chainalysis sanctions oracle
- * (https://go.chainalysis.com/chainalysis-oracle-docs.html).
+ * contract — it defaults to the legacy Chainalysis sanctions oracle
+ * (https://go.chainalysis.com/chainalysis-oracle-docs.html), which Chainalysis
+ * stopped updating in March 2026. Pass `addresses.sanctionsList` to override
+ * with another maintained `isSanctioned(address)` contract, or screen off-chain
+ * for post-March 2026 designations.
  */
 export const KNOWN_DEPLOYMENTS: Record<number, Partial<ContractAddresses>> = {
   // Ethereum mainnet
@@ -47,6 +50,7 @@ export const KNOWN_DEPLOYMENTS: Record<number, Partial<ContractAddresses>> = {
     staking: "0x115E78f160e1E3eF163B05C84562Fa16fA338509",
     token: "0x5aFE3855358E112B5647B952709E6165e1c1eEEe",
     merkleDrop: "0xe5139Fc0FB8eae81e30d8a85C22E88c6757120f2",
+    // Legacy Chainalysis oracle (stopped updating March 2026); override via addresses.sanctionsList if needed.
     sanctionsList: "0x40C57923924B5c5c5455c48D93317139ADDaC8fb",
   },
 };
